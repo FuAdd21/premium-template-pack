@@ -28,11 +28,11 @@ const Sidebar = () => {
   return (
     <aside 
       className={classNames(
-        "h-screen bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 transition-all duration-300 flex flex-col sticky top-0",
+        "h-screen bg-white border-r border-slate-200 dark:bg-zinc-900 dark:border-zinc-800 transition-all duration-300 flex flex-col sticky top-0",
         collapsed ? "w-20" : "w-64"
       )}
     >
-      <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800">
+      <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 dark:border-zinc-800">
         <div className={classNames("flex items-center gap-3 overflow-hidden", collapsed ? "justify-center w-full" : "")}>
           <div className="p-1.5 bg-gradient-to-br from-primary to-secondary rounded-lg flex-shrink-0">
             <Rocket className="w-5 h-5 text-white" />
@@ -57,7 +57,7 @@ const Sidebar = () => {
                   "flex items-center px-3 py-2.5 rounded-lg transition-all duration-200 group relative",
                   isActive 
                     ? "bg-primary/10 text-primary" 
-                    : "text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                    : "text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                 )}
               >
                 <item.icon className={classNames("w-5 h-5 flex-shrink-0", isActive ? "text-primary" : "text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-white")} />
@@ -75,15 +75,15 @@ const Sidebar = () => {
         </nav>
       </div>
 
-      <div className="p-4 border-t border-slate-100 dark:border-slate-800">
+      <div className="p-4 border-t border-slate-100 dark:border-zinc-800">
         <button 
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center justify-center w-full p-2 text-slate-500 hover:bg-slate-100 rounded-lg dark:text-slate-400 dark:hover:bg-slate-800 transition-colors"
+          className="flex items-center justify-center w-full p-2 text-slate-500 hover:bg-slate-100 rounded-lg dark:text-slate-400 dark:hover:bg-zinc-800 transition-colors"
         >
           {collapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
         </button>
         
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
           <button className={classNames(
             "flex items-center w-full text-red-500 hover:bg-red-50 p-2 rounded-lg transition-colors dark:hover:bg-red-900/20",
             collapsed ? "justify-center" : ""

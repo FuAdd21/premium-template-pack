@@ -8,6 +8,15 @@ const BusinessLanding = () => {
     <div className="animate-fade-in">
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-slate-50 dark:bg-slate-900">
+        <div className="absolute inset-0 -z-10">
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" 
+            alt="Business Background" 
+            className="w-full h-full object-cover opacity-10 dark:opacity-5"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-slate-50/50 to-slate-50 dark:from-slate-900/90 dark:via-slate-900/80 dark:to-slate-900"></div>
+        </div>
+
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-8">
             Grow your business <br />
@@ -75,7 +84,11 @@ const BusinessLanding = () => {
             Loved by thousands of businesses
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
+            {[
+              { name: 'Jane Doe', role: 'CEO, TechStart', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' },
+              { name: 'John Smith', role: 'CTO, DevCorp', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' },
+              { name: 'Sarah Wilson', role: 'Designer, CreativeStudio', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' },
+            ].map((testimonial, i) => (
               <Card key={i} className="bg-white dark:bg-slate-800">
                 <div className="flex text-yellow-400 mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -84,10 +97,14 @@ const BusinessLanding = () => {
                   "This platform has completely transformed how we operate. The efficiency gains have been remarkable."
                 </p>
                 <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 mr-3"></div>
+                  <img 
+                    src={testimonial.image} 
+                    alt={testimonial.name} 
+                    className="w-10 h-10 rounded-full mr-3 object-cover"
+                  />
                   <div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">Jane Doe</h4>
-                    <p className="text-xs text-slate-500">CEO, TechStart</p>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">{testimonial.name}</h4>
+                    <p className="text-xs text-slate-500">{testimonial.role}</p>
                   </div>
                 </div>
               </Card>
